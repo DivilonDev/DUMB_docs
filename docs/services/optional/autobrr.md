@@ -81,4 +81,4 @@ DUMB manages the listener host and assigned port. Keep `env` empty; tracker and 
 - [Autobrr configuration](https://autobrr.com/configuration/autobrr)
 - [Autobrr filters and actions](https://autobrr.com/filters/actions)
 - [Autobrr v1.94.0 release](https://github.com/autobrr/autobrr/releases/tag/v1.94.0)
-- [DUMB Autobrr integration notes](https://github.com/divicioso/DUMB/blob/dev/docs/autobrr.md)
+- [DUMB Autobrr integration notes](https://github.com/DivilonDev/DUMB/blob/dev/docs/autobrr.md)
