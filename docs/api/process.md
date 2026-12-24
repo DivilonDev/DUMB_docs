@@ -436,6 +436,27 @@ prerequisite/dependent stages around the selected service.
 }
 ```
 
+<!-- dev:start -->
+### `GET /process/dependency-graph/all`
+
+Returns one dependency graph for the configured process inventory. Use this endpoint
+when a client needs the full service topology instead of requesting a separate graph
+for each process.
+
+#### Optional query parameter
+
+* `scope` (`runtime` or `all`, default `runtime`): `runtime` includes hard runtime
+  and configured dependencies; `all` also includes soft linkage edges.
+
+The response contains `nodes`, `edges`, `statuses`, `process_count`, `edge_count`,
+`scope`, and `updated_at`. Each node includes its process name, configuration key,
+label, enabled flag, and current state. Each edge identifies its source, target,
+detection signals, strength, and hard-dependency or linkage classification.
+
+The endpoint returns HTTP **413** if the configured inventory contains more than
+256 processes. It validates `scope` and returns HTTP **400** for any other value.
+<!-- dev:end -->
+
 ### `GET /process/optional-services`
 
 Returns optional services. You can pass `core_service` and `optional_services` query params to tailor the list.
