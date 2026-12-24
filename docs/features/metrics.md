@@ -58,6 +58,18 @@ To expose system metrics to an existing Prometheus server, provide a dedicated b
 
 Point the scraper at `/metrics/prometheus` on the DUMB backend API. Use a trusted network or HTTPS and configure bearer authorization with a credential file on the scraper. Do not put the token in the URL. A successful scrape returns Prometheus text, not the dashboard's JSON response.
 
+The scrape also exports the cached resource-protection state as
+`dumb_resource_protection_state{state=...}` (one state is `1`),
+`dumb_resource_protection_automation_eligible`, and
+`dumb_resource_protection_action_eligible{action=...}` with action values
+`defer_scheduled_updates`, `defer_scheduled_backups`, and
+`limit_preinstall_parallelism`. State values are `normal`, `elevated`,
+`critical`, and `unknown`. These gauges report whether the guard's policy is
+eligible to protect new work; they do not prove that a particular job has been
+deferred. Reading them uses the latest cached guard status and does not trigger
+a new resource sample. Labels are fixed values, and the scrape does not expose
+reasons, paths, or service names.
+
 - **404**: check that your backend includes the endpoint and has a token configured.
 - **401**: check that the scraper sends the correct bearer token, not a dashboard session token.
 <!-- dev:end -->
