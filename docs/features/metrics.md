@@ -29,6 +29,26 @@ work deferrals. See [resource protection notifications](notifications.md#persist
 to route elevated, critical, and recovery events to an Apprise or webhook
 destination.
 
+The current settings are under `dumb.resource_protection` in the backend
+configuration:
+
+| Setting | Default | Accepted values | Effect |
+| --- | ---: | --- | --- |
+| `enabled` | `true` | `true` or `false` | Turns automatic work protection on or off. |
+| `sample_interval_sec` | `5` | `2`–`60` seconds | Time between cgroup samples. |
+| `enter_samples` | `3` | `1`–`12` samples | Consecutive elevated samples required before protection starts. Critical pressure starts after at most two samples. |
+| `recovery_seconds` | `120` | `30`–`900` seconds | How long pressure must stay below protective thresholds before recovery is reported. |
+| `warning_memory_percent` | `85` | `50`–`98` percent | Cgroup memory use that contributes to elevated pressure. |
+| `critical_memory_percent` | `92` | `70`–`99` percent | Cgroup memory use that contributes to critical pressure. |
+| `defer_scheduled_updates` | `true` | `true` or `false` | Defers newly scheduled updates during elevated or critical pressure. |
+| `defer_scheduled_backups` | `true` | `true` or `false` | Defers newly scheduled backups during elevated or critical pressure. |
+| `limit_preinstall_parallelism` | `true` | `true` or `false` | Reduces parallel preinstallation work during elevated or critical pressure. |
+
+CPU and I/O pressure, CPU throttling, and swap contribute through built-in
+thresholds; they do not have separate configuration fields yet. DUMB does not
+currently provide named Eco, Balanced, or Performance profiles, per-service
+resource budgets, or time-of-day resource policies.
+
 Use [the Metrics page guide](../frontend/metrics.md) for chart controls, browser alerts, and optional Database Health. Backend [notifications](notifications.md) are configured separately and can work without an open browser.
 
 <!-- dev:start -->
