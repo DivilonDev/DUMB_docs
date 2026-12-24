@@ -168,9 +168,18 @@ See [Media Library Protection](media-library-protection.md).
 - Inode pressure
 - Database pressure
 - Database-health probe failure
+- Cgroup resource-protection pressure entering elevated or critical state
 - Recovery after the condition clears
 
 Persistent conditions must remain active for `duration_sec` before DUMB sends them. This prevents a short spike from producing a notification.
+
+Cgroup resource-protection alerts use the guard's own consecutive-sample and
+recovery timers instead of `duration_sec`. They require a reliable cgroup v1 or
+v2 sample. An elevated state sends a Warning and critical pressure sends a
+Critical event. DUMB can defer eligible new scheduled updates or backups and
+reduce new preinstall parallelism when those controls are enabled; it does not
+stop running services or jobs. Recovery is sent after the configured recovery
+interval.
 
 Database events require Database Health collection to be enabled for the relevant service. Notification monitoring does not silently enable Database Health.
 
@@ -179,10 +188,14 @@ Database events require Database Health collection to be enabled for the relevan
 
 ### Startup baselining
 
-Automatic service, resource, database, and recovery events are paused while
-DUMB is `initializing`, `preinstalling`, `starting_services`, or `stabilizing`.
-Manual destination tests remain available. When startup becomes `ready` or
-`degraded`, DUMB records current conditions as a new baseline and starts their
+Automatic service lifecycle, general resource, Database Health, and recovery
+events are paused while DUMB is `initializing`, `preinstalling`,
+`starting_services`, or `stabilizing`. Cgroup resource-protection pressure
+events are an exception: their own sustained-sample threshold is intended to
+warn when DUMB is already deferring new work, including during startup. Their
+matching recovery is also delivered during startup. Manual destination tests
+remain available. When startup becomes `ready` or `degraded`, DUMB records
+general resource and database conditions as a new baseline and starts their
 normal duration timers. It does not send a recovery for a startup-only failure
 that was never alerted.
 

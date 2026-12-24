@@ -18,6 +18,17 @@ Use Metrics to inspect CPU, memory, filesystems, networks, and managed processes
 4. Select **Apply** and check that the expected filesystem/interface names appear. A host path must be mounted into DUMB before it can be monitored.
 5. If a resource stays high, inspect the per-process table and open the relevant service's logs before changing limits or restarting it.
 
+### Automatic work protection
+
+DUMB can use sustained cgroup pressure to defer newly scheduled updates or
+backups and reduce parallel preinstallation work when those controls are
+enabled. It leaves running services and jobs alone. This protection measures
+DUMB's container cgroup; it cannot measure total Windows host pressure or
+protect unrelated host applications. Host-only samples do not trigger cgroup
+work deferrals. See [resource protection notifications](notifications.md#persistent-conditions)
+to route elevated, critical, and recovery events to an Apprise or webhook
+destination.
+
 Use [the Metrics page guide](../frontend/metrics.md) for chart controls, browser alerts, and optional Database Health. Backend [notifications](notifications.md) are configured separately and can work without an open browser.
 
 <!-- dev:start -->
