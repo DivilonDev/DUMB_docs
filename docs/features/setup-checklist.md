@@ -174,6 +174,31 @@ restore hidden reminders. Deliberately opened
 onboarding, walkthrough and full-checklist pages remain accessible while the
 automatic panels are hidden.
 
+On builds that offer individual **Setup tips**, **Snooze for 24 hours** hides
+only the selected tip for its current saved run. It is separate from **Remind
+me tomorrow**, which hides the whole automatic checklist panel. The tip
+preference is scoped to the current account and browser (shared in that browser
+when authentication is disabled). It is not synchronized across browsers.
+If persistent browser preferences are unavailable, the interface labels the
+preference as page-only. **Restore tips** clears hidden and snoozed tips and
+reenables tips; neither action changes the saved tasks.
+
+On builds that offer saved setup inventory comparison, DUMB compares the
+managed services and their exact instances recorded by the saved run with
+the current enabled service inventory. **Matches** means those recorded managed
+services are still enabled, not that any connection or task has passed its
+check. Deliberately opening the checklist or walkthrough can trigger a read-only
+task recheck once the inventory matches and no setup operation or recovery hold
+is active. The task results reflect the backend response, not the inventory
+match. If that check fails, use **Retry task check**.
+
+A missing or disabled recorded service makes the run historical for the current
+inventory. Use **Retry comparison** to refresh the inventory or **Review current
+setup** to review a fresh plan. If inventory is unavailable or cannot be
+compared reliably, the saved run remains historical and its task results are
+retained. Comparison and recheck do not start services, reset or abandon the
+saved run, or approve unfinished tasks.
+
 The expanded checklist starts with **Task status → Needs attention**, focusing
 on unfinished work. Saved but unchecked choices, deferred tasks and failed
 checks remain in that view. Choose **All tasks** to include completed work, or
