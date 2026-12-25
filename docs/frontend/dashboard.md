@@ -56,6 +56,24 @@ The dashboard displays service cards for each configured service, showing:
 
 Compatible backends retain the latest or remembered setup run, automatic/manual tasks and independent connection results. Correct inputs, retry an action or recheck connections without repeating successful installations. Leaving onboarding does not complete missing tasks. See [Setup checklist and automation](../features/setup-checklist.md).
 
+## External services
+
+On builds that offer the **External services** panel, the full dashboard
+shows connection status, version, last check, freshness and available Arr health
+summary counts for registered external Radarr, Sonarr, Lidarr and Whisparr
+instances. These are separate from DUMB-managed service cards and local stack
+health totals. Select **Refresh** to retrieve the latest cached status; a
+temporary refresh failure marks the last received snapshot stale. A connected
+instance is not necessarily healthy, and missing health information does not
+mean there are no problems.
+
+The status panel is read-only and does not expose connection URLs, API keys or
+raw health messages. **Disconnect** asks for confirmation before removing only
+that instance's connection record from DUMB. It does not stop, restart, change
+or delete the external application or its data. To register and configure
+external connections, use the [setup checklist](../features/setup-checklist.md).
+Minimal mode does not mount or poll the panel; return to full mode to view it.
+
 <!-- dev:end -->
 
 ## Service cards
