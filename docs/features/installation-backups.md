@@ -34,6 +34,10 @@ flowchart LR
 
 ## What an installation backup contains
 
+Even a complete installation archive **excludes** the controller's private `/config/.dumb-security` directory. It does not back up [security monitoring](security.md#backups-and-restores) settings, the monitoring installation ID or history. Protect older archives and host snapshots that may contain this data.
+
+The dedicated [external connections](external-connections.md#prepare-private-storage) directory is outside installation archives. A fresh restore does not recover its access policy, saved connections or keys. You can [export connection definitions separately](external-connections.md#back-up-or-adopt-connection-definitions), then reconnect with fresh credentials. Host or guest backups may still contain plaintext keys.
+
 The preview inventories DUMB configuration, authentication and signing state,
 managed application configuration and persistent data, managed databases, and
 configured symlink state. Existing data belonging to disabled services is
@@ -416,6 +420,10 @@ another bundle's archives or whole-installation archives. Manual archives and
 other tools' backups are retained separately.
 
 ## Restore an existing or fresh installation
+
+Restoring with a Security-aware DUMB version keeps the destination's private monitoring state in place, even when restoring an older archive. A fresh destination does not import the source's monitoring history or settings. After restart, verify authentication and monitoring on the destination.
+
+Restoring data is different from downgrading DUMB. Before starting a version without Security, [move private monitoring data out of the configuration tree](security.md#before-downgrading-dumb). Disabling monitoring alone is not enough.
 
 A preview verifies the archive before you confirm downtime and replacement:
 
