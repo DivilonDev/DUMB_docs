@@ -1,6 +1,69 @@
 # Changelog
 
 
+## [1.27.63](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.62...1.27.63) (2026-12-29)
+
+
+### 📖 Documentation
+
+* refresh source-pinned frontend visuals ([#482](https://github.com/I-am-PUID-0/DUMB_docs/issues/482)) ([e16622a](https://github.com/I-am-PUID-0/DUMB_docs/commit/e16622a57f4242a30fd9f52355eead987b9d1ca3))
+
+## [1.27.62](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.61...1.27.62) (2026-12-29)
+
+
+### 📖 Documentation
+
+* **security:** explain new evidence and bind mount recovery ([#480](https://github.com/I-am-PUID-0/DUMB_docs/issues/480)) ([503169d](https://github.com/I-am-PUID-0/DUMB_docs/commit/503169d776e7af5e4fc1b115af20f8f643229e7e))
+
+## [1.27.61](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.60...1.27.61) (2026-12-29)
+
+
+### 📖 Documentation
+
+* refresh source-pinned frontend visuals ([#476](https://github.com/I-am-PUID-0/DUMB_docs/issues/476)) ([07af93e](https://github.com/I-am-PUID-0/DUMB_docs/commit/07af93ebc5b9985e096b251e523ca0aab4b779f3))
+
+## [1.27.60](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.59...1.27.60) (2026-12-29)
+
+
+### 📖 Documentation
+
+* refresh source-pinned frontend visuals ([#474](https://github.com/I-am-PUID-0/DUMB_docs/issues/474)) ([f4e6c29](https://github.com/I-am-PUID-0/DUMB_docs/commit/f4e6c29a4db5b87e20866e3a1bf3816386617e5c))
+
+## [1.27.59](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.58...1.27.59) (2026-12-29)
+
+
+### 📖 Documentation
+
+* **config:** explain controller storage ownership and recovery ([#467](https://github.com/I-am-PUID-0/DUMB_docs/issues/467)) ([8bf973d](https://github.com/I-am-PUID-0/DUMB_docs/commit/8bf973d2f100d07933310285aa26326d53011a59))
+
+## [1.27.58](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.57...1.27.58) (2026-12-29)
+
+
+### 📖 Documentation
+
+* refresh source-pinned frontend visuals ([#471](https://github.com/I-am-PUID-0/DUMB_docs/issues/471)) ([74c9ead](https://github.com/I-am-PUID-0/DUMB_docs/commit/74c9ead5e950891681a828c0ad429e6112b15a00))
+
+## [1.27.57](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.56...1.27.57) (2026-12-29)
+
+
+### 📖 Documentation
+
+* refresh source-pinned frontend visuals ([#469](https://github.com/I-am-PUID-0/DUMB_docs/issues/469)) ([686a414](https://github.com/I-am-PUID-0/DUMB_docs/commit/686a41433c29024d333a559217d2cd8b9d53efc8))
+
+## [1.27.56](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.55...1.27.56) (2026-12-29)
+
+
+### 📖 Documentation
+
+* **security:** explain access checks, history and provider context ([#466](https://github.com/I-am-PUID-0/DUMB_docs/issues/466)) ([b713365](https://github.com/I-am-PUID-0/DUMB_docs/commit/b7133655b6bb9644de7b1ebb785f3e85c9d2e6b7))
+
+## [1.27.55](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.54...1.27.55) (2026-12-28)
+
+
+### 📖 Documentation
+
+* refresh source-pinned frontend visuals ([#464](https://github.com/I-am-PUID-0/DUMB_docs/issues/464)) ([18e7bf9](https://github.com/I-am-PUID-0/DUMB_docs/commit/18e7bf9366976aa8445f90394989402cd4677c4b))
+
 ## [1.27.54](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.53...1.27.54) (2026-12-28)
 
 

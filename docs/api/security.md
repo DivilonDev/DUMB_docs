@@ -53,7 +53,28 @@ Each `inventory.integrity` row can include:
 | `reason` | A safe explanation of the check or limitation. Do not rely on the text as a status code. |
 | `watch` | `active`, `periodic` or `unavailable`. Interpret this separately from what was checked. |
 
-A process with `ownership: "healthcheck"` and `service: "DUMB health check"` is the verified packaged Docker probe. Only the expected read-only controller settings descriptor is exempt from the cross-service warning. Authentication files, other service settings and network activity are not exempt. See [integrity and open-file checks](../features/security.md#what-file-checks-cover) for mapping and attribution limits.
+A process with `ownership: "healthcheck"` and `service: "DUMB health check"` is the verified packaged probe. On controllers with maintenance attribution, `context` can distinguish Docker and controller launches. Only the expected read-only controller settings descriptor is exempt from the cross-service warning. Authentication files, other service settings and network activity are not exempt. See [integrity and open-file checks](../features/security.md#what-file-checks-cover) for mapping and attribution limits.
+
+A supervised storage worker can report `ownership: "diagnostic"` and `service: "DUMB storage diagnostic"` while its active launch, process generation, identity and interpreter match. This does not exempt its file or network activity. For `ownership: "unrecognized"`, optional `context` can explain missing parent or launch evidence. Do not parse this text as a status code.
+
+### Compare controller files with the installed package
+
+On supporting controllers, the integrity rows for `main.py`, `utils/processes.py` and `api/api_service.py`, and associated findings, can include:
+
+- `package_state`: `matched` or `mismatch` compares the observed content with local Docker build evidence. `unavailable` means no reliable comparison, including native or unsupported layouts, missing hashes or a shadowed target.
+- `baseline_changed`: a boolean when both a saved baseline and a current fingerprint are available. Omission is not equivalent to `false`.
+
+A changed baseline can still produce a high-severity `executable-integrity` finding on a local package match. A `controller-package-mismatch` finding is independent of baseline history and can occur on the first observation. Neither check authenticates the publisher. Keep the original rule, review status and observation state separate.
+
+### Read settings access checks
+
+On supporting controllers, `inventory.posture` reports separate file and parent checks. Read `service`, `summary` and `result` (`pass`, `finding` or `unknown`). A finding can include an `access-` rule, for example `access-sample-application-settings-parent`. The existing `permission-` rules describe world read/write mode bits only.
+
+- `service` in the rule identifies the configured service account; `sample` identifies one distinct test identity. Probes run without supplementary groups or effective capabilities.
+- `file` checks read and write access. `parent` checks potential replacement through the containing directory, accounting for sticky permissions. A separate file mount makes the parent check inconclusive.
+- `expanded: true` adds selected application settings for the test identity. These checks follow `posture_sec`, not the file integrity schedule. Unavailable probes or unverified targets are not passes. See [settings access checks](../features/security.md#check-who-can-access-settings).
+
+With expanded targets, a separate application settings check can report `inheritance`. A parent-directory check may also carry this field. `permissive` means a simple POSIX default ACL allows read or write for other accounts and can produce a medium-severity `permissive-settings-inheritance` finding. `restricted` means those bits are clear, `none` means no default ACL was detected and `unknown` means the check was inconclusive. Missing data is not a pass. These values describe inheritance, not current file access.
 
 ### Read the retention estimate
 
@@ -87,9 +108,15 @@ Use `total` and `items` to page through results. `limit` accepts 1–200 (defaul
 
 ### Interpret grouped TCP history
 
-A network history row with `status: "grouped"` combines eligible ended socket records in a five-minute window. Only records still retained at least 15 minutes after `last_seen` qualify. This is not a minimum retention guarantee; storage pressure can evict data earlier. `count` is the number of samples and `occurrences` is the number of combined socket records shown as sessions. Neither is a packet count.
+A TCP history row with `status: "grouped"` combines eligible ended socket records in a five-minute window. Only records still retained at least 15 minutes after `last_seen` qualify. This is not a minimum retention guarantee; storage pressure can evict data earlier. `count` is the number of samples and `occurrences` is the number of combined socket records shown as sessions. Neither is a packet count.
 
 Groups preserve the managed process generation (PID and start ticks), peer, server port and first and last observation times. Do not expect the transient client port or individual socket inode. Only unflagged outbound or local inbound TCP traffic qualifies. Local inbound means loopback or a matching pair inside the installation or opted-in guest. Do not assume older records will be grouped. [See the operator example](../features/security.md#read-a-grouped-connection).
+
+### Interpret grouped resolver sockets
+
+On supported Docker installations, a network row can carry `dns_resolver_socket: true` for a managed UDP peer matching the configured local resolver. Only eligible ended records with that evidence can share a group under the same timing and process constraints as TCP. Older unmarked UDP records are not grouped retroactively.
+
+For these `grouped` rows, `occurrences` counts sockets and `count` counts samples. Expect `protocol: "UDP"`, `state: "PEER"`, `scope: "host-local"` and the resolver's `port`. Both `direction` and `confidence` remain `unknown`. Do not infer DNS names, query counts or packets from these observations.
 
 ### Interpret a finding
 
@@ -106,12 +133,22 @@ For `current` or `historical` findings, optional `observation_at` is the Unix ti
 
 Older protocol 1 controllers can omit these fields. Treat missing or unrecognized values as unknown, not as historical or resolved. Keep `status` for the existing review filter and actions. Read the finding again for a fresh assessment; do not infer current activity from `last_seen` alone.
 
+### Interpret later process attribution
+
+A retained `unknown-process`, `unexpected-listener` or `unknown-public-peer` finding can gain `registration_service`, `registration_ownership` (`managed`, `child` or `helper`) and `registration_at` (Unix seconds of the later match). The original `service`, severity, timestamps, count and review status remain intact. Search the later name with `q`; the service filter still uses the original label.
+
+This is a bounded comparison of scheduled samples during service startup. It requires matching process generation, executable path identity, account and ancestry, plus a live managed registration. A reused process ID, incomplete evidence or a similar name is not sufficient. A match does not verify the safety of earlier traffic or suppress separate warnings. Missing fields do not prove a process was unrelated.
+
 ### Interpret network context
 
 An observation can include a `context` string explaining the classification. A network row with `infinidysk_native: true` identifies the verified InfiniDysk 2 owner; it does **not** establish that every peer or listener is expected.
 
 - A local FFprobe listener requires matching child connection evidence. Silo compatibility ports and Traefik's separate API port are evaluated against the owning service's configuration. An expected port does not remove an administrative exposure warning.
 - Only a fully matched set of numeric provider endpoints within configured capacity can explain a candidate [connection burst](../features/security.md#investigate-an-infinidysk-connection-burst) instead of a generic finding. Hostnames can provide capacity context, not proof of a matching peer. Missing or incomplete evidence is not an exemption.
+
+On supporting controllers, `sabnzbd_native: true` identifies a verified managed SABnzbd process, not a verified provider. A complete sample must match the same managed listener and established outbound connections against trusted local settings. Each numeric destination must fit its enabled TLS server's connection limit. No hostname lookup, live provider counter or TLS handshake check is performed.
+
+A matched burst can appear as an informational `provider-pool` event in network history when activity recording is enabled. Otherwise `connection-burst` remains subject to the configured finding policy. A capacity hint in `context` is not a match. See [SABnzbd burst checks](../features/security.md#investigate-a-sabnzbd-connection-burst).
 
 ## Read and change settings
 
