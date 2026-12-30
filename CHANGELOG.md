@@ -1,6 +1,41 @@
 # Changelog
 
 
+## [1.27.68](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.67...1.27.68) (2026-12-30)
+
+
+### 🐛 Bug Fixes
+
+* **deps:** update pyyaml to 6.0.5 ([#394](https://github.com/I-am-PUID-0/DUMB_docs/issues/394)) ([89bf29f](https://github.com/I-am-PUID-0/DUMB_docs/commit/89bf29ffb646337a3f64328b0e3f9c5f66ce048b))
+
+## [1.27.67](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.66...1.27.67) (2026-12-29)
+
+
+### 📖 Documentation
+
+* refresh source-pinned frontend visuals ([#491](https://github.com/I-am-PUID-0/DUMB_docs/issues/491)) ([3ebd59b](https://github.com/I-am-PUID-0/DUMB_docs/commit/3ebd59b3e900acb4fcadd1bba55d99b8a823a531))
+
+## [1.27.66](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.65...1.27.66) (2026-12-29)
+
+
+### 📖 Documentation
+
+* refresh source-pinned frontend visuals ([#489](https://github.com/I-am-PUID-0/DUMB_docs/issues/489)) ([ab5e120](https://github.com/I-am-PUID-0/DUMB_docs/commit/ab5e1200494fa127b299bbc31acd6d7b6b165cf3))
+
+## [1.27.65](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.64...1.27.65) (2026-12-29)
+
+
+### 📖 Documentation
+
+* refresh source-pinned frontend visuals ([#486](https://github.com/I-am-PUID-0/DUMB_docs/issues/486)) ([64919d2](https://github.com/I-am-PUID-0/DUMB_docs/commit/64919d27e3991d024b831a09904114012cef1949))
+
+## [1.27.64](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.63...1.27.64) (2026-12-29)
+
+
+### 📖 Documentation
+
+* refresh source-pinned frontend visuals ([#484](https://github.com/I-am-PUID-0/DUMB_docs/issues/484)) ([d70e7ef](https://github.com/I-am-PUID-0/DUMB_docs/commit/d70e7efa634870d39ad98308014d3fe83ba6f878))
+
 ## [1.27.63](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.62...1.27.63) (2026-12-29)
 
 
