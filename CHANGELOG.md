@@ -1,6 +1,108 @@
 # Changelog
 
 
+## [1.27.85](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.84...1.27.85) (2026-12-31)
+
+
+### 📖 Documentation
+
+* refresh source-pinned frontend visuals ([#526](https://github.com/I-am-PUID-0/DUMB_docs/issues/526)) ([ed39374](https://github.com/I-am-PUID-0/DUMB_docs/commit/ed39374548227de2b076c60f1be5bc76f3c47af8))
+
+## [1.27.84](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.83...1.27.84) (2026-12-31)
+
+
+### 📖 Documentation
+
+* refresh source-pinned frontend visuals ([#524](https://github.com/I-am-PUID-0/DUMB_docs/issues/524)) ([690f91f](https://github.com/I-am-PUID-0/DUMB_docs/commit/690f91f7691c7a73f083a291a2caf604d624e7fa))
+
+## [1.27.83](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.82...1.27.83) (2026-12-31)
+
+
+### 📖 Documentation
+
+* **api:** document aggregate dependency reads and fallback ([#493](https://github.com/I-am-PUID-0/DUMB_docs/issues/493)) ([dc7fa0e](https://github.com/I-am-PUID-0/DUMB_docs/commit/dc7fa0ec5ee77bb5a3b88dd136a5a804d827a8b3))
+
+## [1.27.82](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.81...1.27.82) (2026-12-31)
+
+
+### 📖 Documentation
+
+* **audiobookshelf:** explain release selection and major upgrades ([#495](https://github.com/I-am-PUID-0/DUMB_docs/issues/495)) ([d01d14e](https://github.com/I-am-PUID-0/DUMB_docs/commit/d01d14eb36fa7724f8ee1e55cac81819f78738f9))
+
+## [1.27.81](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.80...1.27.81) (2026-12-31)
+
+
+### 📖 Documentation
+
+* refresh source-pinned frontend visuals ([#519](https://github.com/I-am-PUID-0/DUMB_docs/issues/519)) ([06c308a](https://github.com/I-am-PUID-0/DUMB_docs/commit/06c308a28fe7499c1cb2b711eb95324ea175f76b))
+
+## [1.27.80](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.79...1.27.80) (2026-12-30)
+
+
+### 🐛 Bug Fixes
+
+* **deps:** update setup-node to 7.2.0 ([#397](https://github.com/I-am-PUID-0/DUMB_docs/issues/397)) ([007c7a6](https://github.com/I-am-PUID-0/DUMB_docs/commit/007c7a65867c9ebd5b1e94bbca5fef5bc2a761af))
+
+
+### 📖 Documentation
+
+* **auth:** explain managed linking and recovery after incomplete changes ([#488](https://github.com/I-am-PUID-0/DUMB_docs/issues/488)) ([2cb3821](https://github.com/I-am-PUID-0/DUMB_docs/commit/2cb38216dd4608f89aea347b51bac4ed9463f53c))
+
+## [1.27.79](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.78...1.27.79) (2026-12-30)
+
+
+### 🐛 Bug Fixes
+
+* **deps:** update setup-python to 7.1.0 ([#396](https://github.com/I-am-PUID-0/DUMB_docs/issues/396)) ([1b5a53d](https://github.com/I-am-PUID-0/DUMB_docs/commit/1b5a53d0e1bdce43c5c270d738dc0882bb71a9b7))
+
+
+### 📖 Documentation
+
+* **backup:** clarify complete restore checks and recovery holds ([#479](https://github.com/I-am-PUID-0/DUMB_docs/issues/479)) ([529ec2f](https://github.com/I-am-PUID-0/DUMB_docs/commit/529ec2f176736fef557c9ed83d5bcca45e8b19af))
+* **infinidysk:** explain protected cutover and power-loss recovery ([#494](https://github.com/I-am-PUID-0/DUMB_docs/issues/494)) ([d009df5](https://github.com/I-am-PUID-0/DUMB_docs/commit/d009df5f462af1e7965d20e9e5837d6591bebc17))
+
+## [1.27.78](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.77...1.27.78) (2026-12-30)
+
+
+### 📖 Documentation
+
+* **docker:** explain dashboard selection on first start ([#478](https://github.com/I-am-PUID-0/DUMB_docs/issues/478)) ([376c7ac](https://github.com/I-am-PUID-0/DUMB_docs/commit/376c7ac0e816cfafd3e5d84c0fc6c9a8c6cba934))
+
+## [1.27.77](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.76...1.27.77) (2026-12-30)
+
+
+### 📖 Documentation
+
+* refresh source-pinned frontend visuals ([#514](https://github.com/I-am-PUID-0/DUMB_docs/issues/514)) ([a0a5d6f](https://github.com/I-am-PUID-0/DUMB_docs/commit/a0a5d6f3b9b78621cf197a9a9da81f7dad4a3a18))
+
+## [1.27.76](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.75...1.27.76) (2026-12-30)
+
+
+### 🐛 Bug Fixes
+
+* **deps:** update create-pull-request to 8.1.5 ([#512](https://github.com/I-am-PUID-0/DUMB_docs/issues/512)) ([edd2493](https://github.com/I-am-PUID-0/DUMB_docs/commit/edd2493f419eaf24e033517a5ed4768d85eabdec))
+
+## [1.27.75](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.74...1.27.75) (2026-12-30)
+
+
+### 📖 Documentation
+
+* refresh source-pinned frontend visuals ([#510](https://github.com/I-am-PUID-0/DUMB_docs/issues/510)) ([cfafd6f](https://github.com/I-am-PUID-0/DUMB_docs/commit/cfafd6ff979de5ec58ee1226c56e77d79701b9ad))
+
+## [1.27.74](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.73...1.27.74) (2026-12-30)
+
+
+### 📖 Documentation
+
+* refresh source-pinned frontend visuals ([#508](https://github.com/I-am-PUID-0/DUMB_docs/issues/508)) ([10abaf4](https://github.com/I-am-PUID-0/DUMB_docs/commit/10abaf47f9c4c322e424ab12d55ad3740f91f5c1))
+
+## [1.27.73](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.72...1.27.73) (2026-12-30)
+
+
+### 📖 Documentation
+
+* **infinidysk:** explain native setup checks and version-specific migration support ([#503](https://github.com/I-am-PUID-0/DUMB_docs/issues/503)) ([c049a45](https://github.com/I-am-PUID-0/DUMB_docs/commit/c049a4583e62c67916b2b5a37a3332eb15a73c37))
+
 ## [1.27.72](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.71...1.27.72) (2026-12-30)
 
 
