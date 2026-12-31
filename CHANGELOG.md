@@ -1,6 +1,27 @@
 # Changelog
 
 
+## [1.27.88](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.87...1.27.88) (2026-12-31)
+
+
+### 📖 Documentation
+
+* refresh source-pinned frontend visuals ([#531](https://github.com/I-am-PUID-0/DUMB_docs/issues/531)) ([0ef65cd](https://github.com/I-am-PUID-0/DUMB_docs/commit/0ef65cd7ce1cd253c090674230f74a948f59bfca))
+
+## [1.27.87](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.86...1.27.87) (2026-12-31)
+
+
+### 📖 Documentation
+
+* **updates:** explain major release review and automatic holds ([#523](https://github.com/I-am-PUID-0/DUMB_docs/issues/523)) ([9ad63f0](https://github.com/I-am-PUID-0/DUMB_docs/commit/9ad63f099fb2d9e612035f62aed6655cad5cd378))
+
+## [1.27.86](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.85...1.27.86) (2026-12-31)
+
+
+### 📖 Documentation
+
+* **security:** explain history budgets and current evidence ([#528](https://github.com/I-am-PUID-0/DUMB_docs/issues/528)) ([d4b7686](https://github.com/I-am-PUID-0/DUMB_docs/commit/d4b7686af7bedd09835317ac59ee2a2fbcccea64))
+
 ## [1.27.85](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.84...1.27.85) (2026-12-31)
 
 
