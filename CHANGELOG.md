@@ -1,6 +1,41 @@
 # Changelog
 
 
+## [1.27.94](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.93...1.27.94) (2027-01-02)
+
+
+### 📖 Documentation
+
+* clarify external service display name safeguards ([#535](https://github.com/I-am-PUID-0/DUMB_docs/issues/535)) ([bf28415](https://github.com/I-am-PUID-0/DUMB_docs/commit/bf28415331737e66a16a1c79bab4782e43b7c37f))
+
+## [1.27.93](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.92...1.27.93) (2027-01-02)
+
+
+### 📖 Documentation
+
+* clarify health probes and startup rechecks ([#379](https://github.com/I-am-PUID-0/DUMB_docs/issues/379)) ([a36aed6](https://github.com/I-am-PUID-0/DUMB_docs/commit/a36aed681c806dda3827101d6d6a131e8d20078a))
+
+## [1.27.92](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.91...1.27.92) (2027-01-01)
+
+
+### 🚀 CI/CD Pipeline
+
+* require current CodeQL scans for docs pull requests ([#536](https://github.com/I-am-PUID-0/DUMB_docs/issues/536)) ([4c22ae6](https://github.com/I-am-PUID-0/DUMB_docs/commit/4c22ae69fb4005da7c0dd5ad384cd73474da0b4a))
+
+## [1.27.91](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.90...1.27.91) (2027-01-01)
+
+
+### 🐛 Bug Fixes
+
+* **deps:** update 2 linked dependencies ([#539](https://github.com/I-am-PUID-0/DUMB_docs/issues/539)) ([5bc0820](https://github.com/I-am-PUID-0/DUMB_docs/commit/5bc0820009b9f00b5103f248c9a981f49a33cf56))
+
+## [1.27.90](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.89...1.27.90) (2027-01-01)
+
+
+### 📖 Documentation
+
+* refresh source-pinned frontend visuals ([#537](https://github.com/I-am-PUID-0/DUMB_docs/issues/537)) ([a646f7b](https://github.com/I-am-PUID-0/DUMB_docs/commit/a646f7b2e6d5055ede3169d6a901df8f6b2a7576))
+
 ## [1.27.89](https://github.com/I-am-PUID-0/DUMB_docs/compare/1.27.88...1.27.89) (2026-12-31)
 
 
